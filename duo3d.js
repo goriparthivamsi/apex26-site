@@ -389,3 +389,81 @@
   renderTower();
   requestAnimationFrame(loop);
 })();
+
+/* ==========================================================================
+   Full-Resolution Screenshot Lightbox
+   ========================================================================== */
+(() => {
+  const cards = Array.from(document.querySelectorAll('.shot-card'));
+  const modal = document.getElementById('shot-lightbox');
+  if (!cards.length || !modal) return;
+
+  const imgEl = document.getElementById('lb-img');
+  const tagEl = document.getElementById('lb-tag');
+  const titleEl = document.getElementById('lb-title');
+  const descEl = document.getElementById('lb-desc');
+  const countEl = document.getElementById('lb-count');
+  const prevBtn = document.getElementById('lb-prev');
+  const nextBtn = document.getElementById('lb-next');
+  const closeBtn = document.getElementById('lb-close');
+
+  const items = cards.map(card => ({
+    src: card.querySelector('img').getAttribute('src'),
+    alt: card.querySelector('img').getAttribute('alt'),
+    tag: card.querySelector('.shot-tag').textContent.trim(),
+    title: card.querySelector('h3').textContent.trim(),
+    desc: card.querySelector('p').textContent.trim()
+  }));
+
+  let index = 0;
+
+  function render() {
+    const item = items[index];
+    imgEl.src = item.src;
+    imgEl.alt = item.alt;
+    tagEl.textContent = item.tag;
+    titleEl.textContent = item.title;
+    descEl.textContent = item.desc;
+    countEl.textContent = `${index + 1} / ${items.length}`;
+  }
+
+  function openAt(i) {
+    index = (i + items.length) % items.length;
+    render();
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function close() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  cards.forEach((card, i) => {
+    card.addEventListener('click', () => openAt(i));
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openAt(i);
+      }
+    });
+  });
+
+  prevBtn.addEventListener('click', () => openAt(index - 1));
+  nextBtn.addEventListener('click', () => openAt(index + 1));
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', e => {
+    if (e.target === modal) close();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') openAt(index - 1);
+    else if (e.key === 'ArrowRight') openAt(index + 1);
+  });
+})();
+
