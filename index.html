@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex 26 — Race Telemetry Deck for iPhone &amp; iPhone Duo</title>
+  <meta name="description" content="Tactile motorsport race replay and live telemetry deck engineered natively for iOS 27.1 and iPhone Duo — featuring unfolded split timing, 90° Tabletop rotary controls, and hands-free Tent Mode." />
+  <meta property="og:title" content="Apex 26 — Race Telemetry Deck for iPhone Duo" />
+  <meta property="og:description" content="Pit-wall timing tower, 120fps circuit radar, tactile rotary jog wheel, and hands-free desk scoreboard built for iOS 27.1." />
+  <meta property="og:image" content="assets/studio-banner.jpg" />
+  <meta name="theme-color" content="#06070a" />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/app-icon.png" alt="Apex 26 app icon" width="34" height="34" />
+        <span>Apex 26</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link active" href="index.html">Overview</a>
+        <a class="nav-link" href="#postures">iPhone Duo</a>
+        <a class="nav-link" href="support.html">Support</a>
+        <a class="nav-link" href="privacy.html">Privacy</a>
+      </nav>
+      <a class="nav-cta" href="support.html#downloads">App Store</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Interactive 3D Folding iPhone Duo -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">iOS 27.1 · Made for iPhone Duo</span>
+          <h1>Your pit wall, folded to fit your pocket.</h1>
+          <p class="lead">
+            Apex 26 turns recorded motorsport telemetry into a tactile instrument. Unfold your iPhone Duo for side-by-side timing and 120fps track radar, hinge it 90° into a physical rotary console, or prop it in Tent Mode beside your TV.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#postures">Explore Duo Postures</a>
+            <a class="btn btn-secondary" href="support.html">Support &amp; FAQ</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-stat">
+              <span class="meta-val">120 Hz</span>
+              <span class="meta-label">ProMotion track interpolation</span>
+            </div>
+            <div class="meta-stat">
+              <span class="meta-val">4 Postures</span>
+              <span class="meta-label">Unfolded, Book, Tabletop, Tent</span>
+            </div>
+            <div class="meta-stat">
+              <span class="meta-val">0 Trackers</span>
+              <span class="meta-label">Offline-first OpenF1 cache</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Interactive 3D Folding iPhone Duo Stage -->
+        <div class="stage-card" id="duo-stage">
+          <div class="stage-controls">
+            <div class="posture-strip" role="group" aria-label="iPhone Duo 3D Postures">
+              <button class="posture-btn active" data-posture="unfolded">180° Unfolded</button>
+              <button class="posture-btn" data-posture="book">132° Book</button>
+              <button class="posture-btn" data-posture="tabletop">90° Tabletop</button>
+              <button class="posture-btn" data-posture="tent">Tent Desk</button>
+            </div>
+            <div class="hinge-control">
+              <label for="hinge-slider">HINGE</label>
+              <input id="hinge-slider" type="range" min="92" max="180" value="178" />
+              <span id="hinge-readout" class="hinge-readout">178°</span>
+              <button id="hero-boost-btn" class="posture-btn active" type="button" title="Trigger live overtake battle">⚡ Battle</button>
+            </div>
+          </div>
+
+          <div class="duo-viewport">
+            <div class="duo-rig" id="duo-rig">
+              <div class="duo-book">
+                <!-- Left Titanium Half: Live Timing Tower -->
+                <div class="duo-leaf duo-leaf-left" id="duo-leaf-left">
+                  <div class="duo-pane">
+                    <div class="duo-sheen"></div>
+                    <div class="mini-bar">
+                      <span class="flag-chip">GREEN</span>
+                      <span id="hero-lap">LAP 42/53</span>
+                    </div>
+                    <div class="tower-list" id="hero-tower"></div>
+                    <div class="tower-footer">
+                      <span style="color:#ff5500;font-weight:800">FASTEST LAP</span>
+                      <span>ANT · 1:29.418</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Machined Titanium Hinge -->
+                <div class="duo-hinge" aria-hidden="true"></div>
+
+                <!-- Right Titanium Half: Live Suzuka Circuit + Telemetry -->
+                <div class="duo-leaf duo-leaf-right" id="duo-leaf-right">
+                  <div class="duo-pane">
+                    <div class="duo-sheen"></div>
+                    <div class="canvas-pane">
+                      <canvas id="hero-track-canvas"></canvas>
+                    </div>
+                    <div class="telemetry-strip">
+                      <div>
+                        <strong id="hero-drv" style="color:#ffffff">ANT</strong>
+                        <span id="hero-aero" style="color:#22d3ee;margin-left:6px">X-MODE</span>
+                      </div>
+                      <div class="rpm-strip" id="hero-rpm" aria-hidden="true"></div>
+                      <div>
+                        <strong id="hero-speed" style="color:#ffffff">318 km/h</strong>
+                        <span id="hero-gear" style="color:#ff5500;margin-left:6px">G8</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-footer">
+            <span id="posture-status">ArrangementView(.split) · 7.6" Inner Display</span>
+            <span>Move pointer to tilt · Click any driver in tower · Drag hinge slider</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bespoke Studio Editorial Banner -->
+    <section class="section" id="craft">
+      <div class="container">
+        <div class="editorial-banner">
+          <img src="assets/studio-banner.jpg" alt="Macro studio photograph of matte carbon motorsport wing and machined titanium rotary dial" loading="lazy" />
+          <div class="editorial-content">
+            <span class="eyebrow">Precision Industrial Craft</span>
+            <h2>Built like cockpit hardware, not a spreadsheet.</h2>
+            <p class="lead">
+              Every surface in Apex 26 is machined for glanceability during a race: matte carbon backgrounds, tabular numerals, 15-LED shift lights, real brake-glow animation, and a physical Taptic rotary dial when folded on your desk.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Architecture & iOS 27.1 Duo Postures -->
+    <section class="section" id="postures">
+      <div class="container">
+        <span class="eyebrow">Four Native Postures</span>
+        <h2>Every fold angle earns its place.</h2>
+        <p class="lead">
+          Written in pure SwiftUI against the iOS 27.1 SDK using <code>ArrangementView</code>, <code>reservedRegions(kind: .division)</code>, <code>onHingeChange</code>, and vertical toolbars — zero letterboxed borders.
+        </p>
+
+        <div class="spec-grid">
+          <article class="spec-panel">
+            <div class="spec-index">01 · UNFOLDED 7.6&quot; PIT WALL</div>
+            <h3>Timing Tower + Real GPS Track</h3>
+            <p>
+              Side-by-side live intervals, Pirelli compound rings, purple/green sector blocks, and a 120fps circuit map traced from recorded OpenF1 GPS telemetry — tap any car to inspect speed, gear, throttle, and braking.
+            </p>
+          </article>
+
+          <article class="spec-panel">
+            <div class="spec-index">02 · TENT MODE DESK SCOREBOARD</div>
+            <h3>Synced to Your Broadcast Delay</h3>
+            <p>
+              Prop iPhone Duo on your desk beside the TV for a glanceable P1–P3 podium and live lead-battle visualizer. Dial in a 5-to-60-second TV delay offset so timing never spoils an overtake before your stream shows it.
+            </p>
+          </article>
+
+          <article class="spec-panel">
+            <div class="spec-index">03 · 90° TABLETOP PIT CONSOLE</div>
+            <h3>Physical Rotary Jog Wheel</h3>
+            <p>
+              Fold the display horizontally and Apex 26 separates across the crease: pure track and onboard car telemetry above, and a machined rotary speed dial with Taptic Engine detents and driver focus keys below.
+            </p>
+          </article>
+
+          <article class="spec-panel">
+            <div class="spec-index">04 · OFFLINE-FIRST RACE REPLAY</div>
+            <h3>Download Once, Replay Anywhere</h3>
+            <p>
+              Browse finished races from 2023–2026 without result spoilers. Replays skip red-flag stoppages, ignore deleted track-limit laps, and stay cached on your device for flights or zero-signal weekends.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="assets/app-icon.png" alt="Apex 26 icon" width="28" height="28" />
+          <span>Apex 26</span>
+        </a>
+        <div class="footer-links">
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+          <a href="https://github.com/goriparthivamsi/apex26-site" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <p class="disclaimer-note">
+        Apex 26 is an independent, unofficial motorsport telemetry companion powered by public OpenF1 historical data. It is not affiliated with, endorsed by, or associated with Formula 1, Formula One Licensing B.V., FIA, or any racing constructor.
+      </p>
+    </div>
+  </footer>
+
+  <script src="duo3d.js"></script>
+</body>
+</html>

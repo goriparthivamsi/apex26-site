@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — Apex 26 Race Telemetry</title>
+  <meta name="description" content="Pit-wall support, iPhone Duo posture guide, OpenF1 race replay FAQ, and issue diagnostics for Apex 26 on iOS 27.1." />
+  <meta name="theme-color" content="#06070a" />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/app-icon.png" alt="Apex 26 app icon" width="34" height="34" />
+        <span>Apex 26</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Overview</a>
+        <a class="nav-link" href="index.html#postures">iPhone Duo</a>
+        <a class="nav-link active" href="support.html">Support</a>
+        <a class="nav-link" href="privacy.html">Privacy</a>
+      </nav>
+      <a class="nav-cta" href="#report">Contact Support</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Pit-Wall Support</span>
+        <h1>Help, posture guides, and diagnostics.</h1>
+        <p class="lead">
+          Everything you need to run Apex 26 smoothly on iPhone and iPhone Duo — from folding postures and TV-stream sync to offline race caching and direct bug reports.
+        </p>
+
+        <div class="status-strip" aria-label="App Requirements and Status">
+          <div class="status-well">
+            <div class="k">Compatibility</div>
+            <div class="v">iOS 27.1+</div>
+          </div>
+          <div class="status-well">
+            <div class="k">Foldable Support</div>
+            <div class="v accent">iPhone Duo</div>
+          </div>
+          <div class="status-well">
+            <div class="k">Replay Feed</div>
+            <div class="v cyan">OpenF1 API</div>
+          </div>
+          <div class="status-well">
+            <div class="k">Offline Cache</div>
+            <div class="v good">On-Device</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:44px">
+      <div class="container support-grid">
+        <!-- Left: Filterable FAQ Accordion -->
+        <div>
+          <span class="eyebrow">Frequently Asked</span>
+          <h2>Common questions</h2>
+
+          <div class="filter-bar" role="group" aria-label="Filter FAQ by category">
+            <button class="filter-pill active" data-cat="all" type="button">All</button>
+            <button class="filter-pill" data-cat="duo" type="button">iPhone Duo</button>
+            <button class="filter-pill" data-cat="replay" type="button">Race Replay</button>
+            <button class="filter-pill" data-cat="sync" type="button">TV Sync</button>
+            <button class="filter-pill" data-cat="cache" type="button">Offline &amp; Data</button>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <details class="faq-item" data-cat="duo" open>
+              <summary>How do I switch between Unfolded, Tent Mode, and 90° Tabletop Console?</summary>
+              <div class="faq-body">
+                Apex 26 detects your iPhone Duo's physical posture automatically using iOS 27.1's <code>ArrangementView</code> and <code>reservedRegions</code>:
+                <ul>
+                  <li><strong>Unfolded (7.6&quot;):</strong> Open flat or slightly angled vertically to get the Timing Tower beside the animated circuit map.</li>
+                  <li><strong>90° Tabletop Console:</strong> Rotate horizontally and fold halfway — the track stays above the crease while the rotary speed dial and driver keys appear below.</li>
+                  <li><strong>Tent Mode:</strong> Prop iPhone Duo on your desk in landscape using the 5.4&quot; outer screen for the hands-free Desk Scoreboard.</li>
+                </ul>
+                You can also manually preview any posture from <strong>Pit Controls → Posture Preview</strong> on any iPhone.
+              </div>
+            </details>
+
+            <details class="faq-item" data-cat="replay">
+              <summary>Why can't I download a race while a session is currently live?</summary>
+              <div class="faq-body">
+                Apex 26 pulls historical race telemetry from the public free tier of OpenF1, which restricts unauthenticated access while an official session is actively on track. Once a race finishes (typically about an hour after the checkered flag), it automatically appears in the <strong>Race Replay</strong> picker for full spoiler-free download.
+              </div>
+            </details>
+
+            <details class="faq-item" data-cat="replay">
+              <summary>Why did downloading several races in a row slow down?</summary>
+              <div class="faq-body">
+                OpenF1's free tier enforces both per-second and per-minute rate limits. Apex 26 spaces requests automatically and backs off cleanly on <code>HTTP 429</code> responses. If you see a "busy" message, wait ~60 seconds and tap the race again — any race with a green checkmark is already cached locally and opens instantaneously.
+              </div>
+            </details>
+
+            <details class="faq-item" data-cat="sync">
+              <summary>How does TV-Stream Delay Sync prevent spoilers?</summary>
+              <div class="faq-body">
+                Streaming broadcasts often lag 15–45 seconds behind live or recorded clocks. In <strong>Tent Mode</strong> during a replay, tap the <code>TV -0s</code> <strong>+ / −</strong> hardware keys in the top bar to hold the entire timing tower, track map, flags, and race engineer back in 5-second increments so overtakes align with your screen.
+              </div>
+            </details>
+
+            <details class="faq-item" data-cat="replay">
+              <summary>Why does onboard speed/gear telemetry take a second to appear when I tap a new driver?</summary>
+              <div class="faq-body">
+                Each driver's 4 Hz onboard telemetry trace (speed, RPM, gear, throttle, brake) is several megabytes. To keep initial race downloads fast and light on storage, Apex 26 downloads the trace on demand for the driver you focus — and caches it on disk afterward so switching back is instant.
+              </div>
+            </details>
+
+            <details class="faq-item" data-cat="cache">
+              <summary>How much storage do cached replays use, and how do I clear them?</summary>
+              <div class="faq-body">
+                Finished races are stored as compact binary property lists inside your device's system <code>Caches/OpenF1</code> folder. iOS automatically reclaims cached files when storage runs low, or you can clear all cached races anytime by deleting and reinstalling Apex 26.
+              </div>
+            </details>
+
+            <details class="faq-item" data-cat="duo">
+              <summary>Does Apex 26 work on standard non-folding iPhones?</summary>
+              <div class="faq-body">
+                Yes. On standard iPhones running iOS 27.1+, Apex 26 launches into the full-bleed edge-to-edge circuit map with the 4-state morphing floating dock (<strong>MAP</strong>, <strong>CAR</strong>, <strong>TOWER</strong>, and <strong>AI PIT</strong>), and rotates cleanly into the landscape Desk Scoreboard when placed on a stand.
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Diagnostics & Issue Builder -->
+        <aside class="diag-panel" id="report">
+          <span class="eyebrow">Direct Pit-Wall Ticket</span>
+          <h3>Report a bug or request a feature</h3>
+          <p style="color:var(--ink-secondary);font-size:14px;margin:8px 0 0">
+            Select your hardware and posture below to generate a clean, pre-filled diagnostic report — no account or tracking required inside the app.
+          </p>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="diag-device">Device</label>
+              <select id="diag-device">
+                <option value="iPhone Duo">iPhone Duo</option>
+                <option value="iPhone 18 Pro / Pro Max">iPhone 18 Pro / Max</option>
+                <option value="iPhone (Other)">Other iPhone</option>
+                <option value="iPad">iPad</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="diag-posture">Posture</label>
+              <select id="diag-posture">
+                <option value="Unfolded (7.6&quot;)">Unfolded (7.6&quot;)</option>
+                <option value="Tent Mode (Desk)">Tent Mode (Desk)</option>
+                <option value="90° Tabletop Console">90° Tabletop Console</option>
+                <option value="Closed / Single iPhone">Closed / Single iPhone</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="diag-topic">Topic</label>
+            <select id="diag-topic">
+              <option value="Race Replay / OpenF1 Data">Race Replay / OpenF1 Data</option>
+              <option value="Fold / Hinge Layout Issue">Fold / Hinge Layout Issue</option>
+              <option value="Telemetry / Car Animation">Telemetry / Car Animation</option>
+              <option value="Feature Request">Feature Request</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="diag-notes">What happened?</label>
+            <textarea id="diag-notes" rows="4" placeholder="Include the race year/circuit if reporting a replay issue (e.g., 2026 Suzuka lap 22)..."></textarea>
+          </div>
+
+          <div class="btn-row" style="margin-top:20px">
+            <button id="open-issue-btn" class="btn btn-primary" type="button" style="flex:1">Open GitHub Issue</button>
+            <button id="copy-diag-btn" class="btn btn-secondary" type="button">Copy Report</button>
+          </div>
+          <p id="diag-feedback" style="font-family:var(--font-mono);font-size:12px;color:var(--emerald);min-height:18px;margin:10px 0 0"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="downloads" style="padding-top:48px;padding-bottom:24px">
+      <div class="container">
+        <div class="spec-panel" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+          <div>
+            <div class="spec-index">RELEASE STATUS · v1.0</div>
+            <h3>Ready for iPhone &amp; iPhone Duo (iOS 27.1+)</h3>
+            <p style="max-width:56ch">
+              Requires iOS 27.1 or later. Zero sign-in, zero ads, and full offline race replay once downloaded.
+            </p>
+          </div>
+          <div class="btn-row" style="margin-top:0">
+            <a class="btn btn-primary" href="https://github.com/goriparthivamsi/apex26-site/issues" target="_blank" rel="noopener">Request TestFlight Invite</a>
+            <a class="btn btn-secondary" href="privacy.html">Read Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="assets/app-icon.png" alt="Apex 26 icon" width="28" height="28" />
+          <span>Apex 26</span>
+        </a>
+        <div class="footer-links">
+          <a href="index.html">Overview</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+      <p class="disclaimer-note">
+        Apex 26 is an independent, unofficial motorsport telemetry companion powered by OpenF1 historical data. Not affiliated with Formula 1, FIA, or any racing team.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ category filter
+    const pills = document.querySelectorAll('.filter-pill');
+    const items = document.querySelectorAll('.faq-item');
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const cat = pill.dataset.cat;
+        pills.forEach(p => p.classList.toggle('active', p === pill));
+        items.forEach(item => {
+          item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    // Diagnostics builder
+    function buildReport() {
+      const device = document.getElementById('diag-device').value;
+      const posture = document.getElementById('diag-posture').value;
+      const topic = document.getElementById('diag-topic').value;
+      const notes = document.getElementById('diag-notes').value.trim() || '(Describe what happened here)';
+      return {
+        title: `[${topic}] ${device} (${posture})`,
+        body: `### Environment\n- **App:** Apex 26 (iOS 27.1+)\n- **Device:** ${device}\n- **Posture:** ${posture}\n- **Topic:** ${topic}\n\n### Details\n${notes}\n`
+      };
+    }
+
+    document.getElementById('open-issue-btn').addEventListener('click', () => {
+      const { title, body } = buildReport();
+      const url = `https://github.com/goriparthivamsi/apex26-site/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    document.getElementById('copy-diag-btn').addEventListener('click', () => {
+      const { title, body } = buildReport();
+      const fb = document.getElementById('diag-feedback');
+      navigator.clipboard.writeText(`${title}\n\n${body}`).then(() => {
+        fb.textContent = 'Diagnostic report copied to clipboard.';
+        setTimeout(() => { fb.textContent = ''; }, 2600);
+      });
+    });
+  </script>
+</body>
+</html>

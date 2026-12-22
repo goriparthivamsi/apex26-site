@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Apex 26 Race Telemetry</title>
+  <meta name="description" content="Apex 26 collects zero personal data, zero analytics, and requires no account. Read our complete iOS App Store Privacy Policy." />
+  <meta name="theme-color" content="#06070a" />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/app-icon.png" alt="Apex 26 app icon" width="34" height="34" />
+        <span>Apex 26</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Overview</a>
+        <a class="nav-link" href="index.html#postures">iPhone Duo</a>
+        <a class="nav-link" href="support.html">Support</a>
+        <a class="nav-link active" href="privacy.html">Privacy</a>
+      </nav>
+      <a class="nav-cta" href="support.html">Support</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Privacy Policy · Effective December 22, 2026</span>
+        <h1>Zero personal data. Full stop.</h1>
+        <p class="lead">
+          Apex 26 is designed as a self-contained motorsport instrument. It requires no sign-in, embeds no third-party analytics or ad SDKs, and never tracks you across apps or websites.
+        </p>
+
+        <div class="status-strip" aria-label="Privacy Summary">
+          <div class="status-well">
+            <div class="k">Personal Data</div>
+            <div class="v good">Not Collected</div>
+          </div>
+          <div class="status-well">
+            <div class="k">User Accounts</div>
+            <div class="v">None Required</div>
+          </div>
+          <div class="status-well">
+            <div class="k">Ad / Analytics SDKs</div>
+            <div class="v good">Zero</div>
+          </div>
+          <div class="status-well">
+            <div class="k">Replay Storage</div>
+            <div class="v cyan">Local Device Only</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:40px">
+      <div class="container">
+        <article class="prose-card">
+          <h2>1. Information We Do Not Collect</h2>
+          <p>
+            Apex 26 does not collect, store, sell, or share any personal information. Specifically, the app does not collect your name, email address, location, device identifiers, advertising identifiers (IDFA), usage analytics, or crash telemetry via third-party trackers.
+          </p>
+
+          <h2>2. Network Requests (OpenF1 Historical Telemetry)</h2>
+          <p>
+            When you open the <strong>Race Replay</strong> picker or download a finished race, Apex 26 makes direct, read-only HTTPS requests from your device to the public <a href="https://openf1.org" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">OpenF1 API</a> (<code>api.openf1.org</code>) to retrieve public motorsport timing, lap, pit-stop, weather, and car telemetry records.
+          </p>
+          <p>
+            Apex 26 does not attach any personal account tokens or user identifiers to these requests. Standard network metadata (such as your IP address) is handled solely as part of normal internet routing by OpenF1's infrastructure.
+          </p>
+
+          <h2>3. On-Device Caching</h2>
+          <p>
+            Downloaded race replays and driver telemetry traces are stored locally inside your device's system cache directory (<code>Caches/OpenF1</code>) so replays work offline. This data never leaves your device and is automatically managed by iOS. You can remove all cached data at any time by uninstalling the app.
+          </p>
+
+          <h2>4. Device Sensors (iPhone Duo Hinge)</h2>
+          <p>
+            On iPhone Duo, Apex 26 reads fold geometry and hinge angle locally through Apple's iOS 27.1 SwiftUI APIs strictly in memory to adapt the screen layout across Unfolded, Book, Tabletop, and Tent postures. Hinge state is never logged, stored, or transmitted.
+          </p>
+
+          <h2>5. Children's Privacy</h2>
+          <p>
+            Because Apex 26 collects no personal information from any user, it does not knowingly collect data from children under 13 (or the applicable age of digital consent in your region).
+          </p>
+
+          <h2>6. Changes &amp; Contact</h2>
+          <p>
+            If our privacy practices ever change (for example, if optional cloud sync or live subscriptions are introduced in a future update), we will update this policy and our App Store Privacy Nutrition Label before releasing that update.
+          </p>
+          <p>
+            Questions about privacy? Reach us anytime via the <a href="support.html#report" style="color:var(--orange);text-decoration:underline">Apex 26 Support Page</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="assets/app-icon.png" alt="Apex 26 icon" width="28" height="28" />
+          <span>Apex 26</span>
+        </a>
+        <div class="footer-links">
+          <a href="index.html">Overview</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
