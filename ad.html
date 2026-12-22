@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex 26 — Launch Video Ad (1080×1920)</title>
+  <meta name="description" content="Watch and download the 24-second 1080×1920 vertical launch video ad for Apex 26 on iPhone and iPhone Duo." />
+  <meta name="theme-color" content="#06070a" />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .ad-wrap {
+      padding: 40px 0 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .phone-frame {
+      padding: 12px;
+      border-radius: 34px;
+      background: linear-gradient(155deg, #323744 0%, #141720 48%, #252935 100%);
+      box-shadow: 0 38px 80px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .phone-video-box {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #050608;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      aspect-ratio: 9 / 16;
+    }
+    .phone-video-box video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #050608;
+    }
+    .spec-list {
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .spec-list .k { color: var(--ink-muted); }
+    .spec-list .v { color: var(--ink); font-weight: 700; text-align: right; }
+    @media (max-width: 860px) {
+      .ad-wrap { grid-template-columns: 1fr; padding-top: 24px; }
+      .phone-frame { max-width: 380px; margin: 0 auto; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/app-icon.png" alt="Apex 26 app icon" width="34" height="34" />
+        <span>Apex 26</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Overview</a>
+        <a class="nav-link" href="index.html#gallery">Screenshots</a>
+        <a class="nav-link" href="support.html">Support</a>
+        <a class="nav-link" href="privacy.html">Privacy</a>
+      </nav>
+      <a class="nav-cta" href="assets/apex26-launch-ad-9x16.mp4" download="Apex26-Launch-Ad-9x16.mp4">Download MP4</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container ad-wrap">
+      <div class="phone-frame">
+        <div class="phone-video-box">
+          <video controls playsinline preload="metadata" poster="assets/screens/01-unfolded-pit-wall.webp">
+            <source src="assets/apex26-launch-ad-9x16.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow">9:16 Vertical Launch Ad · With Audio</span>
+        <h1>Your pit wall. Folded.</h1>
+        <p class="lead">
+          24-second 1080×1920 launch spot featuring all four iPhone Duo postures — Unfolded Pit Wall, 90° Tabletop Console, Tent Mode Scoreboard, and Cover Display Race Engineer — with synthesized motorsport sound design.
+        </p>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="assets/apex26-launch-ad-9x16.mp4" download="Apex26-Launch-Ad-9x16.mp4">Download MP4 (8.0 MB)</a>
+          <a class="btn btn-secondary" href="index.html">Back to Overview</a>
+        </div>
+
+        <ul class="spec-list">
+          <li><span class="k">RESOLUTION</span><span class="v">1080 × 1920 (9:16)</span></li>
+          <li><span class="k">DURATION</span><span class="v">24.0s · 30 fps</span></li>
+          <li><span class="k">CODEC</span><span class="v">H.264 + 192 kbps Stereo AAC</span></li>
+          <li><span class="k">READY FOR</span><span class="v">Reels · TikTok · Shorts · X</span></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
