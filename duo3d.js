@@ -29,19 +29,19 @@
     rpmEl.appendChild(led);
   }
 
-  // 2026 Grid
+  // Fictional Demo Grid (trademark-safe marketing preview)
   const drivers = [
-    { code: 'ANT', color: '#00D2BE', tyre: 'S', dist: 42.72, speed: 0.0565, boost: 0 },
-    { code: 'VER', color: '#3671C6', tyre: 'M', dist: 42.698, speed: 0.0567, boost: 0 },
-    { code: 'RUS', color: '#00D2BE', tyre: 'M', dist: 42.655, speed: 0.0558, boost: 0 },
-    { code: 'NOR', color: '#FF8000', tyre: 'S', dist: 42.625, speed: 0.0561, boost: 0 },
-    { code: 'HAM', color: '#E80020', tyre: 'M', dist: 42.58, speed: 0.0557, boost: 0 },
-    { code: 'LEC', color: '#E80020', tyre: 'H', dist: 42.545, speed: 0.0554, boost: 0 },
-    { code: 'PIA', color: '#FF8000', tyre: 'M', dist: 42.495, speed: 0.0552, boost: 0 },
-    { code: 'HUL', color: '#F50537', tyre: 'H', dist: 42.42, speed: 0.0545, boost: 0 }
+    { code: 'VAL', color: '#00D2BE', tyre: 'S', dist: 42.72, speed: 0.0565, boost: 0 },
+    { code: 'KAI', color: '#3671C6', tyre: 'M', dist: 42.698, speed: 0.0567, boost: 0 },
+    { code: 'REN', color: '#00D2BE', tyre: 'M', dist: 42.655, speed: 0.0558, boost: 0 },
+    { code: 'SOL', color: '#FF8000', tyre: 'S', dist: 42.625, speed: 0.0561, boost: 0 },
+    { code: 'MAR', color: '#E80020', tyre: 'M', dist: 42.58, speed: 0.0557, boost: 0 },
+    { code: 'TAK', color: '#E80020', tyre: 'H', dist: 42.545, speed: 0.0554, boost: 0 },
+    { code: 'ZAN', color: '#FF8000', tyre: 'M', dist: 42.495, speed: 0.0552, boost: 0 },
+    { code: 'COR', color: '#F50537', tyre: 'H', dist: 42.42, speed: 0.0545, boost: 0 }
   ];
 
-  let focusedCode = 'ANT';
+  let focusedCode = 'VAL';
   let currentPosture = 'unfolded';
   let hingeAngle = 176;
   let tiltX = 5;
